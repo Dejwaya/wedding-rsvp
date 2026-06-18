@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ziad & Sara's Wedding RSVP</title>
+    
+    <!-- Premium Google Fonts: Elegant Serif & Modern Futura-style Sans-Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #947436;
+            --gold-light: #bfa15f;
+            --bg-cream: #fbf9f6; /* Modern, crisp ivory used by premium wedding sites */
+            --text-dark: #2c251e;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', 'Futura', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f3efe6;
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Modern Split-Container Layout (Joy-style Website) */
+        .wrapper {
+            background-color: var(--bg-cream);
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 116, 54, 0.15);
+        }
+
+        /* Left Side: Invitation Card Presentation */
+        .invitation-side {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background-color: #fffdfa;
+            border-right: 1px solid rgba(148, 116, 54, 0.1);
+        }
+
+        /* Fine-line abstract floral decoration backgrounds mimicking your image */
+        .invitation-side::before {
+            content: "";
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 250px;
+            height: 250px;
+            opacity: 0.08;
+            background: radial-gradient(circle, transparent 50%, var(--gold-primary) 52%, transparent 54%),
+                        repeating-linear-gradient(45deg, transparent, transparent 4px, var(--gold-primary) 4px, var(--gold-primary) 5px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .monogram {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 3rem;
+            color: var(--gold-primary);
+            line-height: 1;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .couple-names {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 3.8rem;
+            color: var(--gold-primary);
+            font-weight: 400;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .invitation-text {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            line-height: 2;
+            text-transform: uppercase;
+            color: #6e655a;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .date-block {
+            margin-bottom: 10px;
+        }
+
+        .day-name {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .date-main {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            color: var(--text-dark);
+        }
+
+        .date-border {
+            border-left: 1px solid var(--gold-primary);
+            border-right: 1px solid var(--gold-primary);
+            padding: 0 25px;
+        }
+
+        .time-location {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        /* Right Side: Clean Form Presentation */
+        .form-side {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--bg-cream);
+        }
+
+        .form-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #6e655a;
+            font-weight: 600;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(148, 116, 54, 0.3);
+            background-color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 4px 12px rgba(148, 116, 54, 0.08);
+        }
+
+        /* Radio Buttons for Attendance */
+        .attendance-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .radio-label {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+
+        .radio-label:hover {
+            background: #fffdfa;
+        }
+
+        .radio-label input[type="radio"] {
+            accent-color: var(--gold-primary);
+            transform: scale(1.3);
+        }
+
+        /* Modern High-End Button */
+        .submit-btn {
+            width: 100%;
+            background-color: var(--text-dark);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            border-radius: 2px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--gold-primary);
+            letter-spacing: 4px;
+        }
+
+        /* Responsive Layout for Mobile Devices */
+        @media (max-width: 850px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+            .invitation-side {
+                padding: 50px 30px;
+                border-right: none;
+                border-bottom: 1px solid rgba(148, 116, 54, 0.15);
+            }
+            .form-side {
+                padding: 40px 30px;
+            }
+            .couple-names {
+                font-size: 3.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <!-- LEFT PANEL: Elegant digital invitation card details -->
+        <div class="invitation-side">
+            <div class="monogram">ZS</div>
+            <h1 class="couple-names">Ziad & Sara</h1>
+            
+            <div class="invitation-text">
+                With joyful anticipation<br>we request your kind reply
+            </div>
+            
+            <div class="date-block">
+                <div class="day-name">Saturday</div>
+                <div class="date-section">
+                    <div class="date-main">
+                        <span>July</span>
+                        <span class="date-border">11</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="time-location">
+                at 6:30 PM
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: Clean, professional Joy-styled RSVP Portal -->
+        <div class="form-side">
+            <h2 class="form-title">R.S.V.P.</h2>
+            
+            <!-- Replace the action URL link below with your personal Formspree link -->
+            <form action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
+                
+                <div class="form-group">
+                    <label for="name">Your Full Name</label>
+                    <input type="text" id="name" name="Guest Name" placeholder="e.g., John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Attendance Status</label>
+                    <div class="attendance-box">
+                        <label class="radio-label">
+                            <input type="radio" name="Attendance" value="Count me in!" checked required> Count me in!
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="Attendance" value="Sadly, I can't make it."> Sadly, I can't make it.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Party Size</label>
+                    <select id="guests" name="Total Guests" required>
+                        <option value="" disabled selected>Select number of guests</option>
+                        <option value="One">One</option>
+                        <option value="Two">Two</option>
+                        <option value="Me and my family (3 people)">Me and my family (3 people)</option>
+                        <option value="Me and my family (4 people)">Me and my family (4 people)</option>
+                        <option value="Me and my family (5 people)">Me and my family (5 people)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dietary">Special Notes</label>
+                    <input type="text" id="dietary" name="Dietary/Notes" placeholder="Dietary preferences or message for the couple...">
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Response</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
